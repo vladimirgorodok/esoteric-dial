@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Полная сборка офлайн-APK: статика Next.js + Capacitor + Gradle.
-# Использование (из корня проекта): bash android/build-apk.sh "<appName>" "<appId>" ["<bgHex>"]
+# Использование (из корня проекта): bash android/build-apk.sh "<appName>" "<appId>" ["<bgHex>"] ["<scheme>"]
 set -euo pipefail
 PROJ_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="${1:?appName}"
 APP_ID="${2:?appId}"
 BG="${3:-#8b5cf6}"
+SCHEME="${4:-}"
 
 cd "$PROJ_DIR"
 
@@ -35,6 +36,11 @@ npx cap add android >/dev/null 2>&1 || true
 echo "== 3/5. Значки приложения =="
 if [ -f "$PROJ_DIR/assets/icon.png" ] && [ -f "$PROJ_DIR/assets/foreground.png" ]; then
   python3 "$PROJ_DIR/android/make_icons.py" "$CAP/android/app/src/main/res" "$PROJ_DIR/assets" "$BG" || true
+fi
+
+if [ -n "$SCHEME" ]; then
+  echo "== 3b. Глубокая ссылка: $SCHEME =="
+  python3 "$PROJ_DIR/android/add_deeplink.py" "$CAP/android/app/src/main/AndroidManifest.xml" "$SCHEME" || true
 fi
 
 echo "== 4/5. Gradle assembleDebug =="

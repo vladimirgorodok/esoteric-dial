@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "android": "bash android/build-apk.sh \"Эзотерический циферблат\" ru.esotericdial.app \"#8b5cf6\""
+    "android": "bash android/build-apk.sh \"Эзотерический циферблат\" ru.esotericdial.app \"#8b5cf6\" lumen-esoteric-dial"
   },
   "dependencies": {
     "@hookform/resolvers": "3.10.0",
