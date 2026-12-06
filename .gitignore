@@ -1,0 +1,26 @@
+# Зависимости и сборка
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Android / Capacitor
+cap-android
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+*.apk
+*.aab
+
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Прочее
+.DS_Store
+*.log
+npm-debug.log*
+__MACOSX
