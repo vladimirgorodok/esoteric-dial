@@ -35,7 +35,7 @@ npx cap add android >/dev/null 2>&1 || true
 
 echo "== 3/5. Значки приложения =="
 if [ -f "$PROJ_DIR/assets/icon.png" ] && [ -f "$PROJ_DIR/assets/foreground.png" ]; then
-  python3 "$PROJ_DIR/android/make_icons.py" "$CAP/android/app/src/main/res" "$PROJ_DIR/assets" "$BG" || true
+  python3 "$PROJ_DIR/android/make_graphics.py" "$CAP/android/app/src/main/res" "$PROJ_DIR/assets" "$BG" "Эзотерический циферблат" || true
 fi
 
 if [ -n "$SCHEME" ]; then

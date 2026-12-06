@@ -59,9 +59,9 @@ jobs:
 
       - name: Android icons
         run: |
-          if [ -f android/make_icons.py ] && [ -f assets/icon.png ]; then
+          if [ -f android/make_graphics.py ] && [ -f assets/icon.png ]; then
             pip install pillow >/dev/null 2>&1 || true
-            python3 android/make_icons.py cap-android/android/app/src/main/res assets "#8b5cf6" || true
+            python3 android/make_graphics.py cap-android/android/app/src/main/res assets "#8b5cf6" "Эзотерический циферблат" || true
           fi
 
       - name: Deep link
