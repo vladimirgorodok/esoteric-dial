@@ -1,0 +1,75 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build web (static export)
+        run: npm run build
+
+      - name: Add Capacitor Android
+        run: |
+          mkdir -p cap-android/www
+          cp -r out/. cap-android/www/
+          cd cap-android
+          npm init -y >/dev/null 2>&1 || true
+          npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
+          npx cap add android || true
+
+      - name: Android icons
+        run: |
+          if [ -f android/make_icons.py ] && [ -f assets/icon.png ]; then
+            pip install pillow >/dev/null 2>&1 || true
+            python3 android/make_icons.py cap-android/android/app/src/main/res assets "#8b5cf6" || true
+          fi
+
+      - name: Deep link
+        run: |
+          if [ -n "lumen-esoteric-dial" ] && [ -f android/add_deeplink.py ]; then
+            python3 android/add_deeplink.py cap-android/android/app/src/main/AndroidManifest.xml "lumen-esoteric-dial" || true
+          fi
+
+      - name: Build APK
+        working-directory: cap-android/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK
+        run: cp cap-android/android/app/build/outputs/apk/debug/app-debug.apk esoteric-dial.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esoteric-dial-apk
+          path: esoteric-dial.apk
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: esoteric-dial.apk
