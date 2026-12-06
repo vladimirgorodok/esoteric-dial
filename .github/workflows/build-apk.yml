@@ -47,7 +47,15 @@ jobs:
           cd cap-android
           npm init -y >/dev/null 2>&1 || true
           npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
-          npx cap add android || true
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "ru.esotericdial.app",
+            "appName": "Эзотерический циферблат",
+            "webDir": "www",
+            "android": { "allowMixedContent": false, "backgroundColor": "#ffffff" }
+          }
+          JSON
+          npx cap add android
 
       - name: Android icons
         run: |
