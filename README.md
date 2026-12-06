@@ -1,11 +1,22 @@
 # Эзотерический циферблат
 
+[![Build APK](https://github.com/vladimirgorodok/esoteric-dial/actions/workflows/build-apk.yml/badge.svg)](https://github.com/vladimirgorodok/esoteric-dial/actions/workflows/build-apk.yml)
+
 Трактовка фигур (треугольников и квадратов) по цифровому циферблату.
 
 ## Что это
 
 Автономное приложение без привязки к внешним платформам и аккаунтам.
 Android-сборка (Capacitor) включает интерфейс внутрь APK.
+
+## Установка (Android)
+
+Готовый APK — на странице релиза:
+
+**[Скачать Эзотерический циферблат APK](https://github.com/vladimirgorodok/esoteric-dial/releases/latest/download/esoteric-dial.apk)** · [все релизы](https://github.com/vladimirgorodok/esoteric-dial/releases)
+
+APK собирается автоматически в GitHub Actions при каждом изменении
+(workflow `build-apk.yml`) и прикладывается к релизу по тегу `v*`.
 
 ## Возможности
 
